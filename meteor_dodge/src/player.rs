@@ -34,6 +34,16 @@ impl Player {
             direction = direction.normalize();
         }
         self.position += direction * 220.0 * delta_time;
+
+        self.position.x = self.position.x.clamp(
+            self.radius,
+            screen_width() - self.radius
+        );
+
+        self.position.y = self.position.y.clamp(
+            screen_height()-(screen_height()/2.0) ,
+            screen_height() - self.radius
+        );
     }
 
     pub fn draw(&self) {
